@@ -4,9 +4,9 @@
 # Run as root on the VPS.
 set -euo pipefail
 PORT="${1:-8090}"
-WEBROOT="/var/www/cinemind"
+WEBROOT="/var/www/movieverse"
 
-echo "==> Building Cinemind..."
+echo "==> Building MovieVerse..."
 npm ci --no-audit --no-fund
 npm run build
 
@@ -30,11 +30,11 @@ cp -r dist/. "$WEBROOT/"
 
 # Write nginx config (Debian/Ubuntu vs RHEL/Fedora)
 if [ -d /etc/nginx/sites-available ]; then
-  CONF=/etc/nginx/sites-available/cinemind.conf
-  ln -sf "$CONF" /etc/nginx/sites-enabled/cinemind.conf
+  CONF=/etc/nginx/sites-available/movieverse.conf
+  ln -sf "$CONF" /etc/nginx/sites-enabled/movieverse.conf
   [ -f /etc/nginx/sites-enabled/default ] && rm -f /etc/nginx/sites-enabled/default
 else
-  CONF=/etc/nginx/conf.d/cinemind.conf
+  CONF=/etc/nginx/conf.d/movieverse.conf
 fi
 
 cat > "$CONF" <<NGINX
@@ -63,5 +63,5 @@ systemctl reload nginx 2>/dev/null || systemctl start nginx
 IP=$(curl -s4 --max-time 5 ifconfig.me || echo "YOUR-VPS-IP")
 echo ""
 echo "======================================================"
-echo "  Cinemind is live:   http://${IP}:${PORT}"
+echo "  MovieVerse is live:   http://${IP}:${PORT}"
 echo "======================================================"

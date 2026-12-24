@@ -1,4 +1,4 @@
-# cinemind
+# movieverse
 
 Vite + React 19 + TypeScript + Tailwind v4 + TanStack Router/Query.
 
