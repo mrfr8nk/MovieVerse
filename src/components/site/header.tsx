@@ -1,12 +1,14 @@
 import { Link } from '@tanstack/react-router'
-import { Menu, Search, X } from 'lucide-react'
+import { KeyRound, Menu, Search, X } from 'lucide-react'
 import { useState } from 'react'
 import { Container } from '@/components/ui/section'
+import { ApiKeyModal } from '@/components/site/api-key-modal'
 import { site } from '@/site'
 import { cn } from '@/lib/cn'
 
 export function Header() {
   const [open, setOpen] = useState(false)
+  const [keyOpen, setKeyOpen] = useState(false)
   const links = [...site.nav]
 
   return (
@@ -28,10 +30,19 @@ export function Header() {
           ))}
         </nav>
 
-        <button onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink md:hidden">
-          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            onClick={() => setKeyOpen(true)}
+            aria-label="Hostify API key settings"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-panel px-3 text-xs font-medium text-muted transition-colors hover:border-brand hover:text-ink"
+          >
+            <KeyRound className="h-3.5 w-3.5" /> API key
+          </button>
+          <button onClick={() => setOpen((o) => !o)} aria-label="Toggle menu" aria-expanded={open}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-ink md:hidden">
+            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
       </Container>
 
       {open && (
@@ -47,6 +58,8 @@ export function Header() {
           </Container>
         </div>
       )}
+
+      <ApiKeyModal open={keyOpen} onClose={() => setKeyOpen(false)} />
     </header>
   )
 }
